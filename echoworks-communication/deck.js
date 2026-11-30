@@ -112,7 +112,7 @@ function showHash() {
 }
 
 function openNotes() {
-  const notesUrl = `notes.html?v=3#${slides[slideIndex].id}`;
+  const notesUrl = `notes.html?v=4#${slides[slideIndex].id}`;
   notesWindow = window.open(notesUrl, 'echoworks-speaker-notes', 'popup,width=640,height=720');
   if (notesWindow) {
     notesWindow.focus();

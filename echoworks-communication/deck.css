@@ -161,6 +161,7 @@ dialog::backdrop { background: #0d241fba; }
 .notes-page { min-height: 100dvh; background: var(--paper); }
 .notes-header { background: #132622; color: #f8f9ef; padding: 12px 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .notes-header strong { margin-right: auto; }
+.notes-navigation { display: flex; align-items: center; gap: 6px; }
 .notes-body { max-width: 76ch; margin: 0 auto; padding: 28px 20px 56px; }
 .notes-body h1 { font-size: clamp(32px, 5vw, 48px); margin: .32em 0 .65em; }
 .notes-body p, .notes-body li { font-size: 18px; line-height: 1.48; margin-top: .8em; }
@@ -196,9 +197,23 @@ dialog::backdrop { background: #0d241fba; }
   .deck-nav { position: sticky; bottom: 0; gap: 5px; flex-wrap: wrap; }
   .deck-nav button { font-size: 12px; padding-inline: .55em; }
   #slide-status { min-width: 3.6em; font-size: 12px; }
-  .notes-header { position: sticky; top: 0; z-index: 1; gap: 6px; padding: 8px 12px; }
-  .notes-header strong { width: 100%; }
+  .notes-header { gap: 6px; padding: 8px 12px; }
   .notes-header button, .notes-header a { min-height: 44px; min-width: 44px; display: inline-grid; place-items: center; }
+}
+@media (max-width: 720px), (hover: none) and (pointer: coarse) {
+  .notes-navigation {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 12px;
+    padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: #132622;
+    border-top: 1px solid #52665f;
+  }
+  .notes-navigation button { min-height: 48px; font-size: 22px; padding-block: .35em; }
+  .notes-body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 @media print {
   .notes-header { display: none; }
