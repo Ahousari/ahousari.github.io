@@ -6,8 +6,8 @@
   <meta name="description" content="Three EchoWorks audio projects for Communication Systems.">
   <meta name="robots" content="noindex">
   <title>EchoWorks | Communication Systems</title>
-  <link rel="stylesheet" href="deck.css">
-  <script src="deck.js" defer></script>
+  <link rel="stylesheet" href="deck.css?v=2">
+  <script src="deck.js?v=2" defer></script>
 </head>
 <body>
   <div class="deck" id="deck">
@@ -16,14 +16,106 @@
         <div class="cover-main">
           <p class="eyebrow">Communication Systems</p>
           <h1 id="intro-title">EchoWorks</h1>
-          <p class="subtitle">Three projects with audio signals</p>
+          <p class="subtitle">Selecting, measuring, and listening to audio signals</p>
           <p class="byline">Abdurrahman Housari</p>
         </div>
         <div class="cover-index" aria-label="Project order">
-          <div class="frequency"><span class="signal-mark"></span><div><strong>Frequency Monitor</strong><small>Find changes in a band</small></div></div>
-          <div class="headset"><span class="signal-mark"></span><div><strong>Headset Simulator</strong><small>Recover one message</small></div></div>
-          <div class="voice"><span class="signal-mark"></span><div><strong>Voice Coach</strong><small>Give feedback while I’m talking</small></div></div>
+          <div class="headset"><span class="signal-mark"></span><div><strong>Headset Simulator</strong><small>Recover one message from three bands</small></div></div>
+          <div class="voice"><span class="signal-mark"></span><div><strong>Voice Coach</strong><small>Measure speech and give live feedback</small></div></div>
+          <div class="frequency"><span class="signal-mark"></span><div><strong>Frequency Monitor</strong><small>Detect and listen to changes in a band</small></div></div>
         </div>
+      </section>
+
+      <section class="slide headset" id="channels" aria-labelledby="channels-title" data-section="Headset Simulator" hidden>
+        <header><p class="eyebrow">Ultrasonic Headset Simulator</p><h2 id="channels-title">Three messages, one microphone signal</h2></header>
+        <p class="lead">At a multilingual event, one transmitter could send all the interpreted tracks. Each headset would select a language locally.</p>
+        <figure class="band-figure">
+          <figcaption>Schematic spectrum of the combined input</figcaption>
+          <div class="band-axis" role="img" aria-label="Frequency axis from 0 to 80 kilohertz. Three occupied bands: 24 to 34, 40 to 50, and 56 to 66 kilohertz.">
+            <div class="band band-one"><small>Channel 1</small><strong>24–34</strong></div>
+            <div class="band band-two"><small>Channel 2</small><strong>40–50</strong></div>
+            <div class="band band-three"><small>Channel 3</small><strong>56–66</strong></div>
+            <div class="tick" style="--position:0%">0</div><div class="tick" style="--position:25%">20</div><div class="tick" style="--position:50%">40</div><div class="tick" style="--position:75%">60</div><div class="tick" style="--position:100%">80</div>
+          </div>
+          <p class="axis-label">Frequency (kHz)</p>
+        </figure>
+        <div class="fact-pair"><div><strong>Upper sideband encoding</strong><p>Each message occupies a 10 kHz band above its carrier frequency.</p></div><div><strong>Simulated microphone</strong><p>A single 192 kHz WAV represents the combined voltage at the microphone.</p></div></div>
+      </section>
+
+      <section class="slide headset" id="mixer" aria-labelledby="mixer-title" data-section="Headset Simulator" hidden>
+        <header><p class="eyebrow">Ultrasonic Headset Simulator</p><h2 id="mixer-title">How the receiver picks a channel</h2></header>
+        <figure class="receiver-figure"><img src="media/receiver.jpg" alt="Actual simulator schematic. The 40–50 kHz branch feeds an AD633-style multiplier driven by the 40 kHz local oscillator, followed by a 10 kHz low-pass filter and headphone output."><figcaption>Next channel switches the band-pass filter and the matching local oscillator together. Oscillators: 24, 40, and 56 kHz.</figcaption></figure>
+        <div class="mix-steps" aria-label="Worked mixer example">
+          <div><span class="micro-label">Band-pass selects</span><strong>43 kHz</strong><small>in the 40–50 kHz band</small></div>
+          <span aria-hidden="true">→</span>
+          <div><span class="micro-label">Mix with 40 kHz</span><strong>83 and 3 kHz</strong><small>43 + 40 and 43 − 40</small></div>
+          <span aria-hidden="true">→</span>
+          <div class="mix-result"><span class="micro-label">10 kHz low-pass</span><strong>3 kHz</strong><small>to the headphones. 83 kHz is attenuated.</small></div>
+        </div>
+        <p class="slide-equation">cos A × cos B = ½[cos(A + B) + cos(A − B)]</p>
+      </section>
+
+      <section class="slide dark headset" id="headset-demo" aria-labelledby="headset-demo-title" data-section="Headset Simulator" hidden>
+        <header><p class="eyebrow">Ultrasonic Headset Simulator</p><h2 id="headset-demo-title">Switching channels live</h2></header>
+        <div class="feature">
+          <div class="wide-video"><video controls playsinline preload="metadata" poster="media/headset.jpg?v=2" aria-label="Headset receiver demo"><source src="media/headset.mp4?v=2" type="video/mp4"></video></div>
+          <div class="feature-copy demo-copy"><p class="callout">Watch the active filter branch. Listen for the voice change.</p>
+            <ol class="stage-list"><li><strong>Microphone input</strong> shows the combined spectrum.</li><li><strong>Filter and mixer</strong> isolate and shift the selected band.</li><li><strong>Headphone output</strong> plays the selected message at its original pitch.</li></ol></div>
+        </div>
+        <p class="demo-foot">The proposed broadcast would let receivers tune locally without a Wi-Fi connection or headset pairing.</p>
+        <p class="source"><a href="https://doi.org/10.1109/TUFFC.2017.2725583" target="_blank" rel="noopener">Jiang &amp; Wright (2017) · Airborne ultrasonic communication ↗</a></p>
+      </section>
+
+      <section class="slide voice" id="voice" aria-labelledby="voice-title" data-section="Voice Coach" hidden>
+        <div class="portrait-layout">
+          <div><header><p class="eyebrow">Voice Coach</p><h2 id="voice-title">Feedback while I’m still talking</h2></header>
+            <p class="lead">I don’t always realize how fast or how loudly I’m speaking.</p>
+            <ul class="ruled-list"><li><strong>Live captions.</strong> Whisper transcribes the microphone locally.</li><li><strong>Immediate feedback.</strong> Green during normal operation. Red shows the warning for pace, loudness, a filler, or a word I chose.</li><li><strong>Review after practice.</strong> Export the transcript or record the screen with microphone audio.</li></ul>
+          </div>
+          <figure class="app-image"><img src="media/voice-red.jpg" alt="Voice Coach turns red and displays a Slow down warning, with live captions below."></figure>
+        </div>
+      </section>
+
+      <section class="slide voice" id="measurement" aria-labelledby="measurement-title" data-section="Voice Coach" hidden>
+        <header><p class="eyebrow">Voice Coach</p><h2 id="measurement-title">Why loudness can react sooner</h2></header>
+        <div class="input-line">Microphone <span aria-hidden="true">→</span> Digital samples</div>
+        <div class="measurement-grid">
+          <div><span class="micro-label">Signal level</span><h3>RMS in dBFS</h3><p>Measure a short block of samples. Convert the RMS level to dB relative to full scale, then compare it with a limit.</p><p class="math">x<sub>RMS</sub> = √(Σ x[n]² / N)<br>dBFS = 20 log₁₀(x<sub>RMS</sub> / x<sub>FS</sub>)</p></div>
+          <div><span class="micro-label">Speech pace</span><h3>Words per minute</h3><p>Count recognized words in a moving window. The estimate updates when transcription returns another chunk.</p><p class="math">WPM ≈ 60 × words / window seconds</p></div>
+        </div>
+        <div class="annotation"><strong>Different timing</strong><span>Loudness can update as soon as an audio block is available. Pace needs recognized words.</span></div>
+        <p class="source"><a href="https://proceedings.mlr.press/v202/radford23a.html" target="_blank" rel="noopener">Radford et al. (2023) · Whisper speech recognition ↗</a></p>
+      </section>
+
+      <section class="slide dark voice" id="voice-demo" aria-labelledby="voice-demo-title" data-section="Voice Coach" hidden>
+        <div class="portrait-layout demo-portrait">
+          <div><header><p class="eyebrow">Voice Coach</p><h2 id="voice-demo-title">Voice Coach demo</h2></header>
+            <p class="lead">Watch the live captions and the red warnings as my speech changes.</p>
+            <dl class="demo-timestamps"><div><dt>0:22</dt><dd>Slow down</dd></div><div><dt>0:35</dt><dd>Pace holds at <strong>240 WPM</strong> into a pause</dd></div><div><dt>0:44</dt><dd>Too loud</dd></div><div><dt>1:00</dt><dd>Filler word “um”</dd></div><div><dt>1:03</dt><dd>Avoid “hate”</dd></div></dl>
+            <p class="demo-foot">Words arrive in chunks, so the pace estimate can jump or lag.</p>
+          </div>
+          <div class="portrait-video"><video controls playsinline preload="metadata" poster="media/voice-coach.jpg" aria-label="Voice Coach alerts and live captions, second take"><source src="media/voice-coach.mp4" type="video/mp4"></video></div>
+        </div>
+      </section>
+
+      <section class="slide voice" id="takeaways" aria-labelledby="takeaways-title" data-section="Voice Coach" hidden>
+        <header><p class="eyebrow">Voice Coach</p><h2 id="takeaways-title">Feedback between practice sessions</h2></header>
+        <p class="lead">A weekly session gives me something to work on. A quick cue during a real conversation could help me practice it the rest of the week.</p>
+        <div class="fact-pair concept"><div><strong>What I built</strong><p>A desktop prototype with local captions, signal-level warnings, and customizable word-level alerts.</p></div><div><strong>What I’d test next</strong><p>Faster pace estimates and a background version that sends a phone vibration or a short cue to AR glasses.</p></div></div>
+        <p class="source"><a href="https://doi.org/10.1145/2678025.2701386" target="_blank" rel="noopener">Tanveer et al. (2015) · Rhema and live wearable feedback ↗</a></p>
+      </section>
+
+      <section class="slide frequency" id="monitor" aria-labelledby="monitor-title" data-section="Frequency Monitor" hidden>
+        <header><p class="eyebrow">Frequency Monitor</p><h2 id="monitor-title">What the Frequency Monitor measures</h2></header>
+        <p class="lead">A live spectrum separates the input by frequency so changes in a selected band are easier to see.</p>
+        <div class="monitor-flow" aria-label="Monitor signal path">
+          <div><span class="micro-label">Input</span><h3>Audio samples</h3><p>Use a recording or capture sound with a microphone.</p></div>
+          <span aria-hidden="true">→</span>
+          <div><span class="micro-label">Detection</span><h3>Live spectrum</h3><p>Watch whether the selected band gets stronger.</p></div>
+          <span aria-hidden="true">→</span>
+          <div><span class="micro-label">Playback</span><h3>Frequency shift</h3><p>Move the high-frequency content down for listening.</p></div>
+        </div>
+        <div class="annotation"><strong>What I built</strong><span>One tool that shows the spectrum, detects changes in a band, and lets me listen to that band at a lower frequency.</span></div>
       </section>
 
       <section class="slide dark frequency" id="reveal" aria-labelledby="reveal-title" data-section="Frequency Monitor" hidden>
@@ -38,105 +130,23 @@
             <p class="feature-caption">Centered at 17 kHz</p>
             <button class="play-action" id="reveal-play" type="button">▶ Play first pass</button>
             <p class="video-status" id="reveal-status" aria-live="polite">Watch the selected band.</p>
+            <p class="demo-foot">Both passes use the same excerpt. Listen to what changes when the frequency shifts.</p>
           </div>
         </div>
       </section>
 
-      <section class="slide frequency" id="monitor" aria-labelledby="monitor-title" data-section="Frequency Monitor" hidden>
-        <header><p class="eyebrow">Frequency Monitor</p><h2 id="monitor-title">Listening for changes in a band</h2></header>
-        <div class="monitor-flow" aria-label="Monitor signal path">
-          <div><span class="micro-label">Input</span><h3>Audio samples</h3><p>File or microphone</p></div>
-          <span aria-hidden="true">→</span>
-          <div><span class="micro-label">Detection</span><h3>Live spectrum</h3><p>Watch the selected band</p></div>
-          <span aria-hidden="true">→</span>
-          <div><span class="micro-label">Playback</span><h3>Frequency shift</h3><p>Bring the band down</p></div>
-        </div>
-        <div class="annotation"><strong>Industrial use</strong><span>Track changes around a motor or bearing. Live capture depends on the microphone’s frequency response.</span></div>
+      <section class="slide frequency" id="industrial" aria-labelledby="industrial-title" data-section="Frequency Monitor" hidden>
+        <header><p class="eyebrow">Frequency Monitor</p><h2 id="industrial-title">Listening for changes in equipment</h2></header>
+        <p class="lead">A motor or bearing can produce high-frequency sounds near or above the upper end of human hearing.</p>
+        <div class="monitor-flow" aria-label="Proposed equipment-monitoring workflow"><div><span class="micro-label">Capture</span><h3>Choose the mic</h3><p>Use a microphone that responds in the band of interest.</p></div><span aria-hidden="true">→</span><div><span class="micro-label">Compare</span><h3>Establish a baseline</h3><p>Record healthy equipment at a consistent operating speed.</p></div><span aria-hidden="true">→</span><div><span class="micro-label">Investigate</span><h3>Track the change</h3><p>Check where the band gets stronger and shift it down to listen.</p></div></div>
+        <div class="annotation"><strong>Demo vs. deployment</strong><span>The demo processed an audio file directly. A live test would compare healthy and worn equipment with a suitable microphone.</span></div>
         <p class="source"><a href="https://doi.org/10.3390/machines14030270" target="_blank" rel="noopener">Spencer et al. (2026) · Ultrasonic condition monitoring ↗</a></p>
-      </section>
-
-      <section class="slide headset" id="channels" aria-labelledby="channels-title" data-section="Headset Simulator" hidden>
-        <header><p class="eyebrow">Ultrasonic Headset Simulator</p><h2 id="channels-title">Three messages, one microphone signal</h2></header>
-        <p class="lead">Each language track occupies its own 10 kHz upper sideband.</p>
-        <figure class="band-figure">
-          <figcaption>Schematic spectrum of the combined input</figcaption>
-          <div class="band-axis" role="img" aria-label="Frequency axis from 0 to 80 kilohertz. Three occupied bands: 24 to 34, 40 to 50, and 56 to 66 kilohertz.">
-            <div class="band band-one"><small>Channel 1</small><strong>24–34</strong></div>
-            <div class="band band-two"><small>Channel 2</small><strong>40–50</strong></div>
-            <div class="band band-three"><small>Channel 3</small><strong>56–66</strong></div>
-            <div class="tick" style="--position:0%">0</div><div class="tick" style="--position:25%">20</div><div class="tick" style="--position:50%">40</div><div class="tick" style="--position:75%">60</div><div class="tick" style="--position:100%">80</div>
-          </div>
-          <p class="axis-label">Frequency (kHz)</p>
-        </figure>
-        <div class="annotation"><strong>Simulated input</strong><span>One WAV sampled at 192 kHz represents the microphone voltage.</span></div>
-      </section>
-
-      <section class="slide headset" id="mixer" aria-labelledby="mixer-title" data-section="Headset Simulator" hidden>
-        <header><p class="eyebrow">Ultrasonic Headset Simulator</p><h2 id="mixer-title">How the receiver picks a channel</h2></header>
-        <figure class="receiver-figure"><img src="media/receiver.jpg" alt="Actual simulator schematic. The 40–50 kHz branch feeds an AD633-style multiplier driven by the 40 kHz local oscillator, followed by a 10 kHz low-pass filter and headphone output."><figcaption>Simulator schematic with channel 2 selected. Local oscillators at 24, 40, and 56 kHz.</figcaption></figure>
-        <div class="mix-steps" aria-label="Worked mixer example">
-          <div><span class="micro-label">Band-pass selects</span><strong>43 kHz</strong><small>in the 40–50 kHz band</small></div>
-          <span aria-hidden="true">→</span>
-          <div><span class="micro-label">Mix with 40 kHz</span><strong>83 and 3 kHz</strong><small>43 + 40 and 43 − 40</small></div>
-          <span aria-hidden="true">→</span>
-          <div class="mix-result"><span class="micro-label">10 kHz low-pass</span><strong>3 kHz</strong><small>to the headphones</small></div>
-        </div>
-      </section>
-
-      <section class="slide dark headset" id="headset-demo" aria-labelledby="headset-demo-title" data-section="Headset Simulator" hidden>
-        <header><p class="eyebrow">Ultrasonic Headset Simulator</p><h2 id="headset-demo-title">Switching channels during playback</h2></header>
-        <div class="feature">
-          <div class="wide-video"><video controls playsinline preload="metadata" poster="media/headset.jpg" aria-label="Headset receiver demo"><source src="media/headset.mp4" type="video/mp4"></video></div>
-          <div class="feature-copy demo-copy"><p class="callout">Watch the active filter branch. Listen for the voice change.</p>
-            <ol class="stage-list"><li>Microphone input</li><li>Filter and mixer</li><li>Headphone output</li></ol></div>
-        </div>
-        <p class="source"><a href="https://doi.org/10.1109/TUFFC.2017.2725583" target="_blank" rel="noopener">Jiang &amp; Wright (2017) · Airborne ultrasonic communication ↗</a></p>
-      </section>
-
-      <section class="slide voice" id="voice" aria-labelledby="voice-title" data-section="Voice Coach" hidden>
-        <div class="portrait-layout">
-          <div><header><p class="eyebrow">Voice Coach</p><h2 id="voice-title">Feedback while I’m still talking</h2></header>
-            <p class="lead">I don’t always realize how fast or how loudly I’m speaking.</p>
-            <ul class="ruled-list"><li>Live captions with local Whisper transcription</li><li>Warnings for pace, level, fillers, and words I choose</li></ul>
-          </div>
-          <figure class="app-image"><img src="media/voice-red.jpg" alt="Voice Coach turns red and displays a Slow down warning, with live captions below."></figure>
-        </div>
-      </section>
-
-      <section class="slide voice" id="measurement" aria-labelledby="measurement-title" data-section="Voice Coach" hidden>
-        <header><p class="eyebrow">Voice Coach</p><h2 id="measurement-title">Why loudness can react sooner</h2></header>
-        <div class="input-line">Microphone <span aria-hidden="true">→</span> Digital samples</div>
-        <div class="measurement-grid">
-          <div><span class="micro-label">Signal level</span><h3>RMS in dBFS</h3><p>Measure a short block of samples, then compare it with a limit.</p><p class="math">x<sub>RMS</sub> = √(Σ x[n]² / N)</p></div>
-          <div><span class="micro-label">Speech pace</span><h3>Words per minute</h3><p>Wait for recognized words, then count them in a moving window.</p><p class="math">WPM ≈ 60 × words / window seconds</p></div>
-        </div>
-        <p class="source"><a href="https://proceedings.mlr.press/v202/radford23a.html" target="_blank" rel="noopener">Radford et al. (2023) · Whisper speech recognition ↗</a></p>
-      </section>
-
-      <section class="slide dark voice" id="voice-demo" aria-labelledby="voice-demo-title" data-section="Voice Coach" hidden>
-        <div class="portrait-layout demo-portrait">
-          <div><header><p class="eyebrow">Voice Coach</p><h2 id="voice-demo-title">Voice Coach demo</h2></header>
-            <p class="lead">Watch the warnings as my speech changes.</p>
-            <div class="annotation"><strong>Around 0:35</strong><span>The pace estimate holds at 240 WPM into a pause.</span></div>
-          </div>
-          <div class="portrait-video"><video controls playsinline preload="metadata" poster="media/voice-coach.jpg" aria-label="Voice Coach alerts and live captions, second take"><source src="media/voice-coach.mp4" type="video/mp4"></video></div>
-        </div>
-      </section>
-
-      <section class="slide closing" id="takeaways" aria-labelledby="takeaways-title" data-section="Takeaways" hidden>
-        <header><p class="eyebrow">EchoWorks</p><h2 id="takeaways-title">What I built and what I’d test next</h2></header>
-        <div class="recap">
-          <div class="frequency"><h3>Frequency Monitor</h3><p>Detect and listen to band changes.</p><small>Next: compare recordings from healthy and worn equipment.</small></div>
-          <div class="headset"><h3>Headset Simulator</h3><p>Recover one of three audio channels.</p><small>Next: test an ultrasonic transmitter and receiver in a room.</small></div>
-          <div class="voice"><h3>Voice Coach</h3><p>Give feedback during speech.</p><small>Next: improve pace timing and try a phone vibration or glasses cue.</small></div>
-        </div>
-        <p class="source"><a href="https://doi.org/10.1145/2678025.2701386" target="_blank" rel="noopener">Tanveer et al. (2015) · Rhema and live wearable feedback ↗</a></p>
       </section>
     </main>
 
     <nav class="deck-nav" aria-label="Presentation controls">
       <button id="contents" type="button" aria-haspopup="dialog">Contents</button>
-      <span id="slide-status" aria-live="polite">1 / 10</span>
+      <span id="slide-status" aria-live="polite">1 / 11</span>
       <div class="navigation"><button id="previous" type="button" aria-label="Previous slide">←</button><button id="next" type="button" aria-label="Next slide">→</button></div>
       <button id="notes" type="button" title="Keyboard shortcut: N">Speaker notes</button>
       <button id="fullscreen" type="button" title="Keyboard shortcut: F">Full screen</button>

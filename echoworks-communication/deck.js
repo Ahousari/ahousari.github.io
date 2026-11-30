@@ -83,7 +83,9 @@ function sendSlideToNotes() {
 function showSlide(index, { scroll = true, updateUrl = true } = {}) {
   index = Math.min(Math.max(index, 0), slides.length - 1);
   if (index !== slideIndex) {
-    if (slideIndex >= 0) {
+    if (slideIndex < 0) {
+      slides.forEach((slide, position) => { slide.hidden = position !== index; });
+    } else {
       const oldSlide = slides[slideIndex];
       oldSlide.querySelectorAll('video').forEach((video) => video.pause());
       oldSlide.hidden = true;
