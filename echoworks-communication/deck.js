@@ -112,12 +112,13 @@ function showHash() {
 }
 
 function openNotes() {
-  notesWindow = window.open(`notes.html#${slides[slideIndex].id}`, 'echoworks-speaker-notes', 'popup,width=640,height=720');
+  const notesUrl = `notes.html?v=3#${slides[slideIndex].id}`;
+  notesWindow = window.open(notesUrl, 'echoworks-speaker-notes', 'popup,width=640,height=720');
   if (notesWindow) {
     notesWindow.focus();
     sendSlideToNotes();
   } else {
-    location.href = `notes.html#${slides[slideIndex].id}`;
+    location.href = notesUrl;
   }
 }
 
