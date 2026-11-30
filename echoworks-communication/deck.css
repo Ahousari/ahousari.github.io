@@ -168,6 +168,9 @@ dialog::backdrop { background: #0d241fba; }
 .notes-body .note-cue { background: #e4ebdc; border-left: 4px solid var(--accent); padding: .65em .9em; }
 .notes-body .note-source { font-size: 15px; margin-top: 1.3em; color: var(--muted); }
 
+@media (min-width: 721px) {
+  #headset-demo { padding-block: calc(var(--u) * 2.35); }
+}
 @media (max-width: 720px) {
   .slide { padding: 36px 22px; gap: 20px; min-height: calc(100dvh - 54px); }
   .cover, .portrait-layout, .feature { grid-template-columns: 1fr; gap: 22px; }
