@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>Speaker notes | EchoWorks</title>
-  <link rel="stylesheet" href="deck.css?v=5">
+  <link rel="stylesheet" href="deck.css?v=6">
   <script src="notes.js" defer></script>
 </head>
 <body class="notes-page">
@@ -60,7 +60,13 @@
       <p class="note-source">W. Jiang and W. M. D. Wright (2017). “Indoor Airborne Ultrasonic Wireless Communication Using OFDM Methods.” <i>IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control</i>, 64(9), 1345–1353. <a href="https://doi.org/10.1109/TUFFC.2017.2725583" target="_blank" rel="noopener">DOI</a></p>
     </article>
 
-    <article id="note-voice" class="voice" hidden><p class="eyebrow">Slide 5 · Voice Coach</p><h1>Feedback while I’m still talking</h1>
+    <article id="note-voice-cover" class="voice" hidden><p class="eyebrow">Slide 5 · Voice Coach</p><h1>Voice Coach</h1>
+      <ul class="talking-points">
+        <li>With the headset, I used the microphone signal to recover a message. For this project, I used it to tell how I was speaking.</li>
+      </ul>
+    </article>
+
+    <article id="note-voice" class="voice" hidden><p class="eyebrow">Slide 6 · Voice Coach</p><h1>Feedback while I’m still talking</h1>
       <ul class="talking-points">
         <li>I don’t always realize how fast or how loudly I’m speaking.</li>
         <li>I built a desktop app that listens to my mic and shows live captions using Whisper locally.</li>
@@ -69,7 +75,7 @@
       </ul>
     </article>
 
-    <article id="note-measurement" class="voice" hidden><p class="eyebrow">Slide 6 · Voice Coach</p><h1>Why loudness can react sooner</h1>
+    <article id="note-measurement" class="voice" hidden><p class="eyebrow">Slide 7 · Voice Coach</p><h1>Why loudness can react sooner</h1>
       <ul class="talking-points">
         <li>Both measurements start with the same digital mic samples.</li>
         <li><strong>Level.</strong> I square a short block of samples, average them, and take the square root. That’s RMS.</li>
@@ -81,7 +87,7 @@
       <p class="note-source">A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever (2023). “Robust Speech Recognition via Large-Scale Weak Supervision.” <i>Proceedings of ICML</i>, PMLR 202, 28492–28518. <a href="https://proceedings.mlr.press/v202/radford23a.html" target="_blank" rel="noopener">Publisher</a></p>
     </article>
 
-    <article id="note-voice-demo" class="voice" hidden><p class="eyebrow">Slide 7 · Voice Coach</p><h1>Voice Coach demo</h1>
+    <article id="note-voice-demo" class="voice" hidden><p class="eyebrow">Slide 8 · Voice Coach</p><h1>Voice Coach demo</h1>
       <ul class="talking-points">
         <li><strong>Before.</strong> “Watch the warning as I change how I’m speaking. There’s a spot where the pace number takes a moment to catch up.”</li>
         <li class="note-cue"><strong>PLAY the second take (1:14).</strong> Watch the live captions and warning text.</li>
@@ -92,7 +98,7 @@
       </ul>
     </article>
 
-    <article id="note-takeaways" class="voice" hidden><p class="eyebrow">Slide 8 · Voice Coach</p><h1>Feedback between practice sessions</h1>
+    <article id="note-takeaways" class="voice" hidden><p class="eyebrow">Slide 9 · Voice Coach</p><h1>Feedback between practice sessions</h1>
       <ul class="talking-points">
         <li>A weekly session with a coach or speech therapist can give me something to practice. It’s easy to fall back into old habits during the rest of the week.</li>
         <li><strong>Next version.</strong> I’d try background feedback during everyday conversations, with a phone vibration or a small cue in AR glasses.</li>
@@ -102,7 +108,13 @@
       <p class="note-source">M. I. Tanveer, E. Lin, and M. E. Hoque (2015). “Rhema: A Real-Time In-Situ Intelligent Interface to Help People with Public Speaking.” <i>Proceedings of IUI ’15</i>, 286–295. <a href="https://doi.org/10.1145/2678025.2701386" target="_blank" rel="noopener">DOI</a></p>
     </article>
 
-    <article id="note-monitor" class="frequency" hidden><p class="eyebrow">Slide 9 · Frequency Monitor</p><h1>What the Frequency Monitor measures</h1>
+    <article id="note-frequency-cover" class="frequency" hidden><p class="eyebrow">Slide 10 · Frequency Monitor</p><h1>Frequency Monitor</h1>
+      <ul class="talking-points">
+        <li>Voice Coach measures the level of my voice. For my last project, I wanted to see what was happening in one specific frequency band.</li>
+      </ul>
+    </article>
+
+    <article id="note-monitor" class="frequency" hidden><p class="eyebrow">Slide 11 · Frequency Monitor</p><h1>What the Frequency Monitor measures</h1>
       <ul class="talking-points">
         <li>I wanted to tell when a particular part of the spectrum gets stronger.</li>
         <li>I can see the live spectrum, detect changes in a band I select, and shift the audio down so I can hear what changed.</li>
@@ -110,7 +122,7 @@
       </ul>
     </article>
 
-    <article id="note-reveal" class="frequency" hidden><p class="eyebrow">Slide 10 · Frequency Monitor</p><h1>Can you hear it?</h1>
+    <article id="note-reveal" class="frequency" hidden><p class="eyebrow">Slide 12 · Frequency Monitor</p><h1>Can you hear it?</h1>
       <ul class="talking-points">
         <li><strong>First pass.</strong> I moved a short clip up into 15–19 kHz. Watch that band and see what you can hear.</li>
         <li><strong>PLAY FIRST PASS.</strong> It stops at the pause cue.</li>
@@ -122,7 +134,7 @@
       </ul>
     </article>
 
-    <article id="note-industrial" class="frequency" hidden><p class="eyebrow">Slide 11 · Frequency Monitor</p><h1>Listening for changes in equipment</h1>
+    <article id="note-industrial" class="frequency" hidden><p class="eyebrow">Slide 13 · Frequency Monitor</p><h1>Listening for changes in equipment</h1>
       <ul class="talking-points">
         <li>I processed the file directly in the demo. Next to a motor, I’d need a mic that picks up the band I care about.</li>
         <li><strong>Baseline.</strong> I’d record a healthy machine at a known speed, then compare it with worn equipment.</li>
